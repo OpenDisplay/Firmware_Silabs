@@ -70,6 +70,7 @@ int opendisplay_map_epd(int id)
     case 0x003F: return EP31_240x320;
     case 0x0040: return EP75YR_800x480;
     case 0x0041: return EP_PANEL_UNDEFINED;
+    case 0x8001: return EP_SOLUM_29_BWY;
     default: return EP_PANEL_UNDEFINED;
   }
 }

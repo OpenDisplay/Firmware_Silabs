@@ -632,6 +632,16 @@ const uint8_t epd29r_init_sequence_full[] PROGMEM = {
     0x00
 };
 
+// SOLUM Newton R23-01, factory SSD type 0x15. Use panel OTP waveforms.
+const uint8_t solum29_bwy_full[] PROGMEM = {
+    1, 0x12, BUSY_WAIT,
+    4, 0x01, 0x7f, 0x01, 0, // 384 gates
+    2, 0x11, 3,             // increment both RAM counters
+    2, 0x3c, 5,             // OTP border waveform
+    2, 0x18, 0x80,          // internal temperature sensor
+    3, 0x21, 0x08, 0,       // SOLUM three-color RAM polarity
+    0
+};
 const uint8_t epd26r_init_sequence_full[] PROGMEM = {
     0x01, 0x12, // soft reset
     BUSY_WAIT,
@@ -3280,6 +3290,7 @@ const EPD_PANEL panelDefs[] PROGMEM = {
     {400, 300, 0, epd42b_init_gray, epd42b_init_gray_fast, NULL, BBEP_4GRAY, BBEP_CHIP_SSD16xx, u8Colors_4gray}, // EP42B_400x300_4GRAY
     {800, 480, 0, epd397_init_full, epd397_init_fast, epd397_init_part, BBEP_NEEDS_EXTRA_INIT, BBEP_CHIP_SSD16xx, u8Colors_2clr}, // EP397_800x480
     {800, 480, 0, epd397g_init_full, NULL, NULL, BBEP_4GRAY | BBEP_NEEDS_EXTRA_INIT, BBEP_CHIP_SSD16xx, u8Colors_4gray}, // EP397_800x480_4GRAY
+    {168, 384, 1, solum29_bwy_full, NULL, NULL, BBEP_3COLOR, BBEP_CHIP_SSD16xx, u8Colors_3clr},
 };
 //
 // Set the e-paper panel type
@@ -3834,7 +3845,7 @@ int bbepRefresh(BBEPDISP *pBBEP, int iMode)
     
     switch (iMode) {
         case REFRESH_FULL:
-            if (!(pBBEP->iFlags & BBEP_NEEDS_EXTRA_INIT)) { // already sent?
+            if (!(pBBEP->iFlags & BBEP_NEEDS_EXTRA_INIT) && pBBEP->type != EP_SOLUM_29_BWY) { // already sent?
                 bbepSendCMDSequence(pBBEP, pBBEP->pInitFull);
             }
             if (pBBEP->iFlags & BBEP_SPLIT_BUFFER) {
@@ -3889,7 +3900,10 @@ int bbepRefresh(BBEPDISP *pBBEP, int iMode)
         if (iMode == REFRESH_PARTIAL && pBBEP->iFlags & BBEP_PARTIAL2) {
             iMode = REFRESH_PARTIAL2; // special case for custom LUT
         }
-        if (pBBEP->type == EP29Z_128x296 || pBBEP->type == EP213Z_122x250) {
+        if (pBBEP->type == EP_SOLUM_29_BWY) {
+            // Load the OTP waveform and temperature before driving both pigment planes.
+            bbepCMD2(pBBEP, SSD1608_DISP_CTRL2, 0xf7);
+        } else if (pBBEP->type == EP29Z_128x296 || pBBEP->type == EP213Z_122x250) {
             bbepCMD2(pBBEP, SSD1608_DISP_CTRL2, u8CMDz[iMode]);
         } else if (pBBEP->type == EP154Z_152x152) {
             bbepCMD2(pBBEP, SSD1608_DISP_CTRL2, u8CMDz2[iMode]);

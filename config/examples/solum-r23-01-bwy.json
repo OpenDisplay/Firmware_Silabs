@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "packets": [
+    {
+      "id": "1",
+      "name": "system_config",
+      "fields": {
+        "ic_type": "6",
+        "communication_modes": "0x1",
+        "device_flags": "0x1",
+        "pwr_pin": "0x00",
+        "pwr_pin_2": "0xff",
+        "pwr_pin_3": "0xff",
+        "reserved": "0x0"
+      }
+    },
+    {
+      "id": "2",
+      "name": "manufacturer_data",
+      "fields": {
+        "manufacturer_id": "3",
+        "board_type": "5",
+        "board_revision": "0x0",
+        "simple_config_driver_index": "0",
+        "simple_config_display_index": "0",
+        "simple_config_power_index": "0",
+        "simple_config_configured_at": "0",
+        "reserved": "0x0"
+      }
+    },
+    {
+      "id": "4",
+      "name": "power_option",
+      "fields": {
+        "power_mode": "1",
+        "battery_capacity_mah": "0x0",
+        "sleep_timeout_ms": "0x0",
+        "tx_power": "0x0",
+        "sleep_flags": "0x0",
+        "battery_sense_pin": "0xff",
+        "battery_sense_enable_pin": "0xff",
+        "battery_sense_flags": "0x0",
+        "capacity_estimator": "4",
+        "voltage_scaling_factor": "0x0",
+        "deep_sleep_current_ua": "0x0",
+        "deep_sleep_time_seconds": "0x0",
+        "charge_enable_pin": "0xff",
+        "charge_state_pin": "0xff",
+        "charger_flags": "0x0",
+        "min_wake_time_seconds": "0x0",
+        "screen_timeout_seconds": "0x0",
+        "reserved": "0x00000000"
+      }
+    },
+    {
+      "id": "32",
+      "name": "display",
+      "fields": {
+        "instance_number": "0x0",
+        "display_technology": "1",
+        "panel_ic_type": "32769",
+        "pixel_width": "0xa8",
+        "pixel_height": "0x180",
+        "active_width_mm": "0x0",
+        "active_height_mm": "0x0",
+        "legacy_tagtype": "0x0",
+        "rotation": "0",
+        "reset_pin": "0x7",
+        "busy_pin": "0x8",
+        "dc_pin": "0x6",
+        "cs_pin": "0x10",
+        "data_pin": "0x3",
+        "partial_update_support": "0",
+        "color_scheme": "2",
+        "transmission_modes": "0x3",
+        "clk_pin": "0x4",
+        "cs_pin_2": "0xff",
+        "reserved_pin_3": "0xff",
+        "reserved_pin_4": "0xff",
+        "reserved_pin_5": "0xff",
+        "reserved_pin_6": "0xff",
+        "reserved_pin_7": "0xff",
+        "reserved_pin_8": "0xff",
+        "full_update_mC": "0x0",
+        "reserved": "0x00000000000000000000000000"
+      }
+    }
+  ]
+}

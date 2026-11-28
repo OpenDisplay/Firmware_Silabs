@@ -37,3 +37,9 @@ Workflows live in `.github/workflows/` (this repository must be the GitHub repo 
 - **`release.yml`** — when a **GitHub Release** is created: reads the tag `MAJOR.MINOR` or `MAJOR.MINOR.PATCH` (optional leading `v`), passes **`OD_FW_VERSION`** (full tag → BLE `0x43` major.minor.patch with trailing patch byte), **`OD_APP_VERSION`** (high byte = major, low = minor), **`OPENDISPLAY_BUILD_ID`** (`vVERSION+shortsha`), and **`SL_APPLICATION_VERSION`** (same 16-bit numeric encoding for Silicon Labs app properties), unpacks Silicon Labs **`commander-cli`** from `SimplicityCommander-Linux.zip` (inner `Commander-cli_linux_*.tar.bz`) to run `gbl create` like local **`build-and-flash.sh`**, stages versioned files under `cmake_gcc/release/`, and attaches each file to the release (no bundle zip). There is no supported third-party substitute for Silicon Labs GBL generation.
 
 Release tags must use **MAJOR** and **MINOR** in `0..255` (e.g. `v1.26`). The release includes **`bootloader-apploader-vVERSION.s37`** when the in-repo **`bootloader-artifact/`** file was copied into `cmake_gcc/build/base/` during the build.
+
+## SOLUM Newton Lite 2.9-inch BWY
+
+The board marked `SILABS 2.9 R23-01` uses an EFR32BG22 and a 384 × 168 black, white and yellow panel. The [board profile](config/examples/solum-r23-01-bwy.json) configures full refresh using the panel's OTP waveforms. The controller takes a 168 × 384 frame. For a landscape image, the tested OpenDisplay client options were `--rotate 90 --no-compress`.
+
+The profile uses panel ID `0x8001`. It describes the display and power wiring. LED pins and partial refresh have not been validated.
