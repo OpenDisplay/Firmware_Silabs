@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.1](https://github.com/OpenDisplay/Firmware_Silabs/compare/2.3.0...2.3.1) (2026-11-29)
+
+
+### Documentation
+
+* mark this firmware retired, point to Firmware_Unified ([06804dc](https://github.com/OpenDisplay/Firmware_Silabs/commit/06804dccf77c41fea4bc9b4a5ec4aff11ccb67ba))
+* mark this firmware retired, point to Firmware_Unified ([c41b036](https://github.com/OpenDisplay/Firmware_Silabs/commit/c41b03620390962728f0f0e0335be4a47d5b73b3))
+
 ## [2.3.0](https://github.com/OpenDisplay/Firmware_Silabs/compare/2.2.1...2.3.0) (2026-08-28)
 
 
