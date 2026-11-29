@@ -1,3 +1,19 @@
+> [!WARNING]
+> **This firmware is retired. We no longer develop it.**
+>
+> The EFR32BG22 (`EFR32BG22C222F352GM40`) tags are supported by the universal firmware,
+> [Firmware_Unified](https://github.com/OpenDisplay/Firmware_Unified) 3.x (`targets/efr32bg22-slc/`).
+>
+> - **Releases:** [Firmware_Unified releases](https://github.com/OpenDisplay/Firmware_Unified/releases)
+>   (`opendisplay-bg22-*`).
+> - **Issues and pull requests:** open them on [Firmware_Unified](https://github.com/OpenDisplay/Firmware_Unified/issues), not here.
+> - **Moving a device to 3.x:** follow [Upgrading to 3.0 → EFR32BG22](https://github.com/OpenDisplay/Firmware_Unified/blob/main/docs/UPGRADING.md#efr32bg22).
+>   The config survives the `.gbl` OTA but has no drive packets, so the panel stays blank until
+>   you write the migrated config (`opendisplay migrate` in py-opendisplay). Plan the migration
+>   before the OTA; panels without a drive preset should stay on 2.x for now.
+>
+> The content below is kept for reference.
+
 # OpenDisplay — EFR32BG22 firmware
 
 Bluetooth LE firmware for OpenDisplay tags (Silicon Labs EFR32BG22).
